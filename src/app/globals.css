@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/*
+ * Palette: a teal-and-amber "golden hour" grade.
+ * Cool, deep greens for structure and text; warm ivory for surfaces; clay and saffron as the accents.
+ */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+
+  --color-paper: #faf6ef;
+  --color-card: #fdfbf7;
+  --color-sand: #f1e9dc;
+  --color-line: #e2d7c5;
+  --color-ink: #1b2a27;
+  --color-muted: #5b6965;
+  --color-pine: #1d4640;
+  --color-pine-deep: #12302c;
+  --color-night: #0b2226;
+  --color-clay: #b85a33;
+  --color-clay-deep: #9c4a28;
+  --color-saffron: #e6ad5e;
+  --color-sage: #a9bbae;
+  --color-cream: #f6eede;
+
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 60px -20px rgb(5 22 20 / 0.55), 0 12px 24px -12px rgb(5 22 20 / 0.35);
+  --shadow-soft: 0 1px 2px rgb(27 42 39 / 0.04), 0 8px 24px -12px rgb(27 42 39 / 0.12);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-saffron);
+  color: var(--color-pine-deep);
+}
+
+/* Fine film grain over the hero, so the gradients read as a photograph rather than flat fills. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+}
+
+/* Hide the number input's spinner; the field is typed into, not stepped. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+}
